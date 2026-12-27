@@ -15,6 +15,10 @@
   <img alt="Spielmodi" src="https://img.shields.io/badge/Modi-KI%20%7C%202%20Spieler-22c55e">
 </p>
 
+<p align="center">
+  <a href="https://cornysr.github.io/ChronoChess/"><strong>▶️ ChronoChess direkt im Browser spielen</strong></a>
+</p>
+
 ![ChronoChess Spielvorschau](assets/preview.svg)
 
 ## Was ist ChronoChess?
@@ -77,12 +81,9 @@ Ein guter Angriff kann dir also Zeit schenken. Ein planloser Damenmarsch kann di
 
 ChronoChess ist ein eigenständiger Web-Prototyp. Es ist keine Installation und kein Konto nötig.
 
-1. Repository herunterladen oder klonen.
-2. `index.html` im Browser öffnen.
-3. Modus, KI-Stärke und Startzeit wählen.
-4. Losspielen.
+**[▶️ ChronoChess direkt im Browser spielen](https://cornysr.github.io/ChronoChess/)**
 
-Alternativ kann das Repository über GitHub Pages veröffentlicht werden, sobald Pages für den `main`-Branch aktiviert ist.
+Alternativ kannst du das Repository herunterladen oder klonen und die `index.html` lokal im Browser öffnen. Danach Modus, KI-Stärke und Startzeit wählen und losspielen.
 
 ## Warum Zeit als Ressource?
 
