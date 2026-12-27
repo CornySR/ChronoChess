@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+<title id="title">ChronoChess Spielvorschau</title><desc id="desc">Ein dunkles Schachbrett mit Chrono-Uhren</desc>
+<rect width="960" height="720" fill="#10131a"/>
+<text x="480" y="58" text-anchor="middle" font-family="Arial" font-size="42" font-weight="800" fill="#f8fafc">Chrono<tspan fill="#67e8f9">Chess</tspan></text>
+<rect x="150" y="84" width="660" height="64" rx="18" fill="#222938"/><text x="180" y="126" font-family="Arial" font-size="28" font-weight="700" fill="#e2e8f0">● Schwarz · KI</text><text x="780" y="128" text-anchor="end" font-family="Arial" font-size="36" font-weight="800" fill="#f8fafc">4:47</text>
+<rect x="240" y="168" width="60" height="60" fill="#ead9b0"/>
+<text x="270.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♜</text>
+<rect x="300" y="168" width="60" height="60" fill="#8a5a44"/>
+<text x="330.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♞</text>
+<rect x="360" y="168" width="60" height="60" fill="#ead9b0"/>
+<text x="390.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♝</text>
+<rect x="420" y="168" width="60" height="60" fill="#8a5a44"/>
+<text x="450.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♛</text>
+<rect x="480" y="168" width="60" height="60" fill="#ead9b0"/>
+<text x="510.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♚</text>
+<rect x="540" y="168" width="60" height="60" fill="#8a5a44"/>
+<text x="570.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♝</text>
+<rect x="600" y="168" width="60" height="60" fill="#ead9b0"/>
+<text x="630.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♞</text>
+<rect x="660" y="168" width="60" height="60" fill="#8a5a44"/>
+<text x="690.0" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♜</text>
+<rect x="240" y="228" width="60" height="60" fill="#8a5a44"/>
+<text x="270.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="300" y="228" width="60" height="60" fill="#ead9b0"/>
+<text x="330.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="360" y="228" width="60" height="60" fill="#8a5a44"/>
+<text x="390.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="420" y="228" width="60" height="60" fill="#ead9b0"/>
+<text x="450.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="480" y="228" width="60" height="60" fill="#8a5a44"/>
+<text x="510.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="540" y="228" width="60" height="60" fill="#ead9b0"/>
+<text x="570.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="600" y="228" width="60" height="60" fill="#8a5a44"/>
+<text x="630.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="660" y="228" width="60" height="60" fill="#ead9b0"/>
+<text x="690.0" y="273" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="240" y="288" width="60" height="60" fill="#ead9b0"/>
+<rect x="300" y="288" width="60" height="60" fill="#8a5a44"/>
+<rect x="360" y="288" width="60" height="60" fill="#ead9b0"/>
+<rect x="420" y="288" width="60" height="60" fill="#8a5a44"/>
+<rect x="480" y="288" width="60" height="60" fill="#ead9b0"/>
+<rect x="540" y="288" width="60" height="60" fill="#8a5a44"/>
+<rect x="600" y="288" width="60" height="60" fill="#ead9b0"/>
+<rect x="660" y="288" width="60" height="60" fill="#8a5a44"/>
+<rect x="240" y="348" width="60" height="60" fill="#8a5a44"/>
+<rect x="300" y="348" width="60" height="60" fill="#ead9b0"/>
+<rect x="360" y="348" width="60" height="60" fill="#8a5a44"/>
+<rect x="420" y="348" width="60" height="60" fill="#ead9b0"/>
+<text x="450.0" y="393" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#151923">♟</text>
+<rect x="480" y="348" width="60" height="60" fill="#8a5a44"/>
+<rect x="540" y="348" width="60" height="60" fill="#ead9b0"/>
+<rect x="600" y="348" width="60" height="60" fill="#8a5a44"/>
+<rect x="660" y="348" width="60" height="60" fill="#ead9b0"/>
+<rect x="240" y="408" width="60" height="60" fill="#ead9b0"/>
+<rect x="300" y="408" width="60" height="60" fill="#8a5a44"/>
+<rect x="360" y="408" width="60" height="60" fill="#ead9b0"/>
+<rect x="420" y="408" width="60" height="60" fill="#8a5a44"/>
+<rect x="480" y="408" width="60" height="60" fill="#ead9b0"/>
+<text x="510.0" y="453" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="540" y="408" width="60" height="60" fill="#8a5a44"/>
+<rect x="600" y="408" width="60" height="60" fill="#ead9b0"/>
+<rect x="660" y="408" width="60" height="60" fill="#8a5a44"/>
+<rect x="240" y="468" width="60" height="60" fill="#8a5a44"/>
+<rect x="300" y="468" width="60" height="60" fill="#ead9b0"/>
+<rect x="360" y="468" width="60" height="60" fill="#8a5a44"/>
+<rect x="420" y="468" width="60" height="60" fill="#ead9b0"/>
+<rect x="480" y="468" width="60" height="60" fill="#8a5a44"/>
+<rect x="540" y="468" width="60" height="60" fill="#ead9b0"/>
+<text x="570.0" y="513" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♘</text>
+<rect x="600" y="468" width="60" height="60" fill="#8a5a44"/>
+<rect x="660" y="468" width="60" height="60" fill="#ead9b0"/>
+<rect x="240" y="528" width="60" height="60" fill="#ead9b0"/>
+<text x="270.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="300" y="528" width="60" height="60" fill="#8a5a44"/>
+<text x="330.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="360" y="528" width="60" height="60" fill="#ead9b0"/>
+<text x="390.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="420" y="528" width="60" height="60" fill="#8a5a44"/>
+<text x="450.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="480" y="528" width="60" height="60" fill="#ead9b0"/>
+<rect x="540" y="528" width="60" height="60" fill="#8a5a44"/>
+<text x="570.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="600" y="528" width="60" height="60" fill="#ead9b0"/>
+<text x="630.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="660" y="528" width="60" height="60" fill="#8a5a44"/>
+<text x="690.0" y="573" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♙</text>
+<rect x="240" y="588" width="60" height="60" fill="#8a5a44"/>
+<text x="270.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♖</text>
+<rect x="300" y="588" width="60" height="60" fill="#ead9b0"/>
+<text x="330.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♘</text>
+<rect x="360" y="588" width="60" height="60" fill="#8a5a44"/>
+<text x="390.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♗</text>
+<rect x="420" y="588" width="60" height="60" fill="#ead9b0"/>
+<text x="450.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♕</text>
+<rect x="480" y="588" width="60" height="60" fill="#8a5a44"/>
+<text x="510.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♔</text>
+<rect x="540" y="588" width="60" height="60" fill="#ead9b0"/>
+<text x="570.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♗</text>
+<rect x="600" y="588" width="60" height="60" fill="#8a5a44"/>
+<rect x="660" y="588" width="60" height="60" fill="#ead9b0"/>
+<text x="690.0" y="633" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffaf0">♖</text>
+<rect x="240" y="168" width="480" height="480" fill="none" stroke="#3b2a20" stroke-width="10"/>
+<rect x="150" y="660" width="660" height="48" rx="16" fill="#67e8f9"/><text x="180" y="692" font-family="Arial" font-size="24" font-weight="800" fill="#082f3a">○ Weiß ist am Zug</text><text x="780" y="694" text-anchor="end" font-family="Arial" font-size="30" font-weight="900" fill="#082f3a">4:52</text>
+</svg>
