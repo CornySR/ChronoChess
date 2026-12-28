@@ -154,6 +154,16 @@
       .sq.dark { background: var(--sq-dark); }
       .sq.last { box-shadow: inset 0 0 0 100px rgba(217, 171, 78, 0.42); }
       .sq.selected { box-shadow: inset 0 0 0 100px rgba(217, 171, 78, 0.55), inset 0 0 0 3px var(--brass); }
+      .sq .move-cost {
+        position: absolute; top: 3px; right: 3px; z-index: 4;
+        pointer-events: none; white-space: nowrap;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-weight: 700; line-height: 1;
+        font-size: clamp(10px, 2.6cqw, 13px);
+        padding: 2px 4px; border-radius: 4px;
+        color: #1a1408; background: #f0d48a;
+        box-shadow: 0 0 0 1px rgba(26, 20, 8, 0.35);
+      }
       .sq.check { box-shadow: inset 0 0 0 100px rgba(229, 83, 75, 0.55), inset 0 0 0 3px var(--red); }
       .sq .coord {
         position: absolute; font-size: 0.62rem; font-weight: 700; line-height: 1;
@@ -1108,11 +1118,13 @@
               ? (p.c === "w" ? "weiße " : "schwarze ")
               : (p.c === "w" ? "weißer " : "schwarzer ")) + PIECE_NAME[p.t];
             if (targetMap[i]) label += targetMap[i].captured ? ", schlagen möglich" : ", Zugziel";
+            if (i === G.selected && p) label += ", Zug kostet " + COST[p.t] + " Sekunden";
             btn.setAttribute("aria-label", label);
             btn.dataset.sq = i;
             var html = "";
             if (visF === 0) html += '<span class="coord rank">' + (8 - r) + "</span>";
             if (visR === 7) html += '<span class="coord file">' + FILES[f] + "</span>";
+            if (i === G.selected && p) html += '<span class="move-cost">−' + COST[p.t] + " s</span>";
             if (p) html += '<span class="piece p' + p.c + '">' + GLYPH[p.t] + "</span>";
             btn.innerHTML = html;
             (function (sq) {
