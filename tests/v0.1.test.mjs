@@ -286,6 +286,19 @@ test("Schlag, der nur noch zu wenig Material lässt, ist Remis", () => {
   assert.match(game.api.G.result.sub, /Zu wenig Material/);
 });
 
+test("Umwandlung ändert die Materialanzeige", () => {
+  const game = loadGame();
+  game.startTwoPlayer(5);
+  game.api.G.state = engine.parseFEN("7k/P6p/8/8/8/8/8/7K w - - 0 1");
+  game.api.G.started = true;
+  game.play("a7", "a8", "q");
+  assert.equal(game.api.G.sanList.at(-1), "a8=D+");
+  assert.equal(game.api.G.capturedBy.w.length, 0);
+  assert.equal(game.api.G.capturedBy.b.length, 0);
+  assert.match(game.elements.get("barBottom").innerHTML, /class="mat">\+8</);
+  assert.match(game.elements.get("barTop").innerHTML, /class="mat" style="margin:0">–</);
+});
+
 test("Oberfläche: Rochade, En passant, Umwandlung, Schach und Patt", () => {
   const castleGame = loadGame();
   castleGame.startTwoPlayer(5);
