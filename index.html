@@ -1135,8 +1135,11 @@
       }
       function materialDiff() {
         var d = 0;
-        G.capturedBy.w.forEach(function (t) { d += MAT_VALUE[t]; });
-        G.capturedBy.b.forEach(function (t) { d -= MAT_VALUE[t]; });
+        for (var i = 0; i < 64; i++) {
+          var p = G.state.board[i];
+          if (!p || p.t === "k") continue;
+          d += (p.c === "w" ? 1 : -1) * MAT_VALUE[p.t];
+        }
         return d;
       }
       function barHTML(color) {
