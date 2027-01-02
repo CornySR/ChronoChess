@@ -214,6 +214,13 @@
       .promo-btn:hover { border-color: var(--brass); }
       .promo-btn .glyph { font-size: 2.6rem; line-height: 1; }
       .promo-btn .plabel { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+      .restart-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .restart-row .primary {
+        background: linear-gradient(180deg, #e5bc63, var(--brass));
+        color: #241a05; border: 1px solid var(--brass-dark);
+        border-radius: 10px; padding: 8px 14px; font-size: 0.92rem; font-weight: 700;
+      }
+      .restart-row .primary:hover { filter: brightness(1.06); }
 
       /* ---------- Aktions-Buttons ---------- */
       .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -337,6 +344,14 @@
               <div class="promo-row" id="promoRow"></div>
               <button class="ghost-btn" id="promoCancel" type="button">Abbrechen</button>
             </div>
+            <div class="board-overlay" id="restartOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="restartTitle">
+              <div class="ov-title" id="restartTitle">Neue Partie starten?</div>
+              <div class="ov-sub">Modus- oder Zeitwechsel setzt Brett, Zugliste und Uhren zurück. Abbrechen behält die laufende Partie.</div>
+              <div class="restart-row">
+                <button class="primary" id="restartConfirm" type="button">Neue Partie</button>
+                <button class="ghost-btn" id="restartCancel" type="button">Abbrechen</button>
+              </div>
+            </div>
           </div>
           <div class="playerbar" id="barBottom"></div>
           <div class="actions">
@@ -382,7 +397,7 @@
                 <tr><td><span class="glyph">♛</span>Dame</td><td class="num">9 s</td><td class="num">4 s</td></tr>
               </tbody>
             </table>
-            <div class="hint">* Rückgabe, wenn du diese Figur schlägst. Rochade zählt als Königszug (1&nbsp;s), En passant als Schlagen eines Bauern. Modus- oder Zeitwechsel startet sofort eine neue Partie.</div>
+            <div class="hint">* Rückgabe, wenn du diese Figur schlägst. Rochade zählt als Königszug (1&nbsp;s), En passant als Schlagen eines Bauern. Vor dem ersten Zug startet ein Modus- oder Zeitwechsel sofort eine neue Partie. Danach fragt die Seite nach, bevor Brett, Zugliste und Uhren zurückgesetzt werden. Abbrechen behält die Partie. Die KI-Stärke kann jederzeit gewechselt werden.</div>
           </div>
         </aside>
       </div>
@@ -875,6 +890,7 @@
         var minutes = parseInt(timeSel.value, 10);
         G = {
           mode: mode,
+          minutes: minutes,
           state: initialState(),
           clocks: { w: minutes * 60000, b: minutes * 60000 },
           started: false,
@@ -891,10 +907,12 @@
           history: [],
           posCounts: {},
           pendingPromo: null,
+          pendingRestart: false,
           aiThinking: false
         };
         G.posCounts[positionKey(G.state)] = 1;
         hidePromo();
+        hideRestart();
         renderAll();
         maybeScheduleAI();
       }
@@ -993,12 +1011,12 @@
 
       /* ---------- KI ---------- */
       function maybeScheduleAI() {
-        if (!isAITurn() || G.paused) return;
+        if (!isAITurn() || G.paused || G.pendingRestart) return;
         var token = ++aiToken;
         G.aiThinking = true;
         renderStatus();
         setTimeout(function () {
-          if (token !== aiToken || G.over || G.paused || !isAITurn()) { G.aiThinking = false; return; }
+          if (token !== aiToken || G.over || G.paused || G.pendingRestart || !isAITurn()) { G.aiThinking = false; return; }
           var move = chooseAIMove(G.state, strengthSel.value);
           G.aiThinking = false;
           if (move && token === aiToken) makeMove(move);
@@ -1007,7 +1025,7 @@
 
       /* ---------- Eingabe ---------- */
       function onSquare(i) {
-        if (G.over || G.paused || G.aiThinking || G.pendingPromo) return;
+        if (G.over || G.paused || G.aiThinking || G.pendingPromo || G.pendingRestart) return;
         if (isAITurn()) return;
         var turn = G.state.turn;
         if (G.selected >= 0) {
@@ -1059,6 +1077,53 @@
         G.selected = -1; G.selectedMoves = [];
         renderBoard();
       });
+      function hideRestart() {
+        if (G) G.pendingRestart = false;
+        var overlay = $("restartOverlay");
+        if (overlay) overlay.hidden = true;
+      }
+      function restoreSettingsFromGame() {
+        modeSel.value = G.mode;
+        timeSel.value = String(G.minutes);
+      }
+      function settingsMatchGame() {
+        return modeSel.value === G.mode && parseInt(timeSel.value, 10) === G.minutes;
+      }
+      function showRestartConfirm() {
+        aiToken++;
+        G.aiThinking = false;
+        G.pendingRestart = true;
+        $("restartOverlay").hidden = false;
+        renderAll();
+        var cancelBtn = $("restartCancel");
+        if (cancelBtn && cancelBtn.focus) cancelBtn.focus();
+      }
+      function cancelRestart() {
+        if (!G.pendingRestart) return;
+        restoreSettingsFromGame();
+        hideRestart();
+        renderAll();
+        maybeScheduleAI();
+        playSound("select");
+      }
+      function confirmRestart() {
+        if (!G.pendingRestart) return;
+        newGame();
+        playSound("select");
+      }
+      function onModeOrTimeChange() {
+        if (!G.sanList.length) {
+          newGame();
+          return;
+        }
+        if (settingsMatchGame()) {
+          if (G.pendingRestart) cancelRestart();
+          return;
+        }
+        showRestartConfirm();
+      }
+      $("restartCancel").addEventListener("click", cancelRestart);
+      $("restartConfirm").addEventListener("click", confirmRestart);
 
       /* ---------- Uhr ---------- */
       var lastTick = performance.now();
@@ -1066,7 +1131,7 @@
         var now = performance.now();
         var dt = now - lastTick;
         lastTick = now;
-        if (!G || !G.started || G.paused || G.over) return;
+        if (!G || !G.started || G.paused || G.over || G.pendingRestart) return;
         var turn = G.state.turn;
         G.clocks[turn] -= dt;
         if (G.clocks[turn] <= 0) { flagFall(); return; }
@@ -1133,7 +1198,7 @@
             boardEl.appendChild(btn);
           }
         }
-        $("pauseOverlay").hidden = !G.paused;
+        $("pauseOverlay").hidden = !G.paused || G.pendingRestart;
       }
       function animatePiece(move) {
         if (reducedMotion) return;
@@ -1277,7 +1342,7 @@
       /* ---------- Buttons + Einstellungen ---------- */
       $("newBtn").addEventListener("click", function () { newGame(); playSound("select"); });
       $("undoBtn").addEventListener("click", function () {
-        if (!G.history.length) return;
+        if (!G.history.length || G.pendingRestart) return;
         aiToken++;
         G.aiThinking = false;
         var steps = 1;
@@ -1297,7 +1362,7 @@
         renderBars();
       });
       $("pauseBtn").addEventListener("click", function () {
-        if (G.over) return;
+        if (G.over || G.pendingRestart) return;
         G.paused = !G.paused;
         if (G.paused) { aiToken++; G.aiThinking = false; }
         renderAll();
@@ -1309,9 +1374,17 @@
         this.setAttribute("aria-pressed", String(soundOn));
         if (soundOn) playSound("select");
       });
-      modeSel.addEventListener("change", newGame);
-      timeSel.addEventListener("change", newGame);
+      modeSel.addEventListener("change", onModeOrTimeChange);
+      timeSel.addEventListener("change", onModeOrTimeChange);
       /* Stärke wirkt sofort, ohne Neustart */
+      if (document.addEventListener) {
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && G && G.pendingRestart) {
+            event.preventDefault();
+            cancelRestart();
+          }
+        });
+      }
 
       newGame();
     })();
