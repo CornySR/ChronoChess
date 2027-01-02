@@ -424,10 +424,15 @@
             <ul>
               <li>Normales Schach: Rochade, En passant, Umwandlung, Schach, Matt und Patt gelten wie gewohnt.</li>
               <li>Jeder startet mit der gewählten <strong>Chrono-Zeit</strong>. Die Uhr des Spielers am Zug läuft erst <strong>nach dem ersten Zug</strong> der Partie.</li>
+              <li>Die Denkzeit zählt von der Chrono-Uhr.</li>
               <li>Jeder Zug <strong>kostet Zeit</strong> – je stärker die Figur, desto mehr (siehe Tabelle).</li>
               <li><strong>Schlagen</strong> gibt die Hälfte der Zugkosten der geschlagenen Figur zurück (abgerundet).</li>
               <li><strong>Schach geben: +5&nbsp;s</strong> · <strong>Umwandlung: +10&nbsp;s</strong> · nach jedem Zug gibt es <strong>+2&nbsp;s Bonus</strong>.</li>
-              <li>Ist deine Zeit abgelaufen, hast du verloren – auch wenn du materialmäßig vorne liegst. Matt und Patt zählen aber immer, selbst wenn die Zugkosten deine Uhr auf null bringen würden.</li>
+              <li>Die Uhr darf durch Bonus, Schach oder Schlag über die Startzeit steigen.</li>
+              <li>Bringen die Zugkosten die Uhr auf null, ist das eine Niederlage.</li>
+              <li>Läuft die Uhr beim Nachdenken ab und der Gegner kann mattsetzen, ist das eine Niederlage. Kann der Gegner nicht mattsetzen, bleibt es Remis.</li>
+              <li>Matt und Patt zählen vor den Zugkosten.</li>
+              <li>Die 50-Züge-Regel, dreifache Wiederholung und zu wenig Material enden wie bisher remis.</li>
               <li>Die KI rechnet die Chrono-Zeit mit ein: Sie mag Züge, die Zeit zurückbringen.</li>
             </ul>
             <table class="cost-table">
