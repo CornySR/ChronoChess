@@ -433,7 +433,7 @@
               <li>Läuft die Uhr beim Nachdenken ab und der Gegner kann mattsetzen, ist das eine Niederlage. Kann der Gegner nicht mattsetzen, bleibt es Remis.</li>
               <li>Matt und Patt zählen vor den Zugkosten.</li>
               <li>Die 50-Züge-Regel, dreifache Wiederholung und zu wenig Material enden wie bisher remis.</li>
-              <li>Die KI rechnet die Chrono-Zeit mit ein: Sie mag Züge, die Zeit zurückbringen.</li>
+              <li>Die KI legt bei der Zugwahl einen kleinen Bonus auf die Zeitänderung des Zuges. Die Restzeiten beider Uhren rechnet sie nicht gegeneinander.</li>
             </ul>
             <table class="cost-table">
               <thead>
@@ -1332,7 +1332,7 @@
           sub = "Die Uhren stehen. " + playerLabel(G.state.turn) + " ist am Zug.";
         } else if (G.aiThinking) {
           title = "KI denkt nach …";
-          sub = "Sie rechnet Stellung und Chrono-Zeit gegeneinander.";
+          sub = "Die Denkzeit zählt weiter. Die Suche legt nur einen kleinen Bonus auf die Zeitänderung des Zuges.";
         } else {
           var turn = G.state.turn;
           var check = inCheck(G.state, turn);
