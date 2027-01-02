@@ -60,7 +60,7 @@
       }
       button, select { font: inherit; min-height: 2.25rem; }
       button { cursor: pointer; }
-      button:disabled { cursor: default; opacity: 0.45; }
+      button:disabled, select:disabled { cursor: default; opacity: 0.45; }
       :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
       .wrap { max-width: 1160px; margin: 0 auto; padding: 16px 16px 40px; }
@@ -342,6 +342,10 @@
           margin-right: auto;
         }
       }
+      @media (max-width: 380px) {
+        .field { flex: 1 1 100%; }
+        select { font-size: 0.88rem; }
+      }
       @media (prefers-reduced-motion: reduce) {
         .clock.critical { animation: none; }
         * { transition: none !important; }
@@ -399,7 +403,7 @@
             </div>
             <div class="board-overlay" id="restartOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="restartTitle">
               <div class="ov-title" id="restartTitle">Neue Partie starten?</div>
-              <div class="ov-sub">Modus- oder Zeitwechsel setzt Brett, Zugliste und Uhren zurück. Abbrechen behält die laufende Partie.</div>
+              <div class="ov-sub" id="restartSub">Modus- oder Zeitwechsel setzt Brett, Zugliste und Uhren zurück. Abbrechen behält die laufende Partie.</div>
               <div class="restart-row">
                 <button class="primary" id="restartConfirm" type="button">Neue Partie</button>
                 <button class="ghost-btn" id="restartCancel" type="button">Abbrechen</button>
@@ -456,7 +460,7 @@
                 <tr><td><span class="glyph">♛</span>Dame</td><td class="num">9 s</td><td class="num">4 s</td></tr>
               </tbody>
             </table>
-            <div class="hint">* Rückgabe, wenn du diese Figur schlägst. Rochade zählt als Königszug (1&nbsp;s), En passant als Schlagen eines Bauern. Vor dem ersten Zug startet ein Modus- oder Zeitwechsel sofort eine neue Partie. Danach fragt die Seite nach, bevor Brett, Zugliste und Uhren zurückgesetzt werden. Abbrechen behält die Partie. Die KI-Stärke kann jederzeit gewechselt werden.</div>
+            <div class="hint">* Rückgabe, wenn du diese Figur schlägst. Rochade zählt als Königszug (1&nbsp;s), En passant als Schlagen eines Bauern. Vor dem ersten Zug starten „Neues Spiel“ sowie ein Modus- oder Zeitwechsel sofort eine neue Partie. Danach fragt die Seite nach, bevor Brett, Zugliste und Uhren zurückgesetzt werden. Abbrechen behält die Partie. Im Zwei-Spieler-Modus ist die KI-Stärke nicht aktiv.</div>
           </div>
         </aside>
       </div>
@@ -989,7 +993,7 @@
         G.over = s.over; G.result = s.result; G.lastMove = s.lastMove;
         G.sanList = s.sanList; G.capturedBy = s.capturedBy;
         G.lastDelta = s.lastDelta; G.posCounts = s.posCounts;
-        G.selected = -1; G.selectedMoves = []; G.paused = false; G.pendingPromo = null;
+        G.selected = -1; G.selectedMoves = []; G.pendingPromo = null;
       }
 
       /* ---------- Zug ausführen ---------- */
@@ -1148,10 +1152,21 @@
       function settingsMatchGame() {
         return modeSel.value === G.mode && parseInt(timeSel.value, 10) === G.minutes;
       }
-      function showRestartConfirm() {
+      function syncStrengthControl() {
+        var twoPlayer = modeSel.value === "two";
+        strengthSel.disabled = twoPlayer;
+        if (strengthSel.setAttribute) strengthSel.setAttribute("aria-disabled", String(twoPlayer));
+      }
+      function showRestartConfirm(reason) {
         aiToken++;
         G.aiThinking = false;
         G.pendingRestart = true;
+        var sub = $("restartSub");
+        if (sub) {
+          sub.textContent = reason === "new"
+            ? "„Neues Spiel“ setzt Brett, Zugliste und Uhren zurück. Abbrechen behält die laufende Partie."
+            : "Modus- oder Zeitwechsel setzt Brett, Zugliste und Uhren zurück. Abbrechen behält die laufende Partie.";
+        }
         $("restartOverlay").hidden = false;
         renderAll();
         var cancelBtn = $("restartCancel");
@@ -1242,7 +1257,7 @@
               ? (p.c === "w" ? "weiße " : "schwarze ")
               : (p.c === "w" ? "weißer " : "schwarzer ")) + PIECE_NAME[p.t];
             if (targetMap[i]) label += targetMap[i].captured ? ", schlagen möglich" : ", Zugziel";
-            if (i === G.selected && p) label += ", Zug kostet " + COST[p.t] + " Sekunden";
+            if (i === G.selected && p) label += ", Zug kostet " + COST[p.t] + (COST[p.t] === 1 ? " Sekunde" : " Sekunden");
             btn.setAttribute("aria-label", label);
             btn.dataset.sq = i;
             var html = "";
@@ -1401,10 +1416,20 @@
         var pauseBtn = $("pauseBtn");
         pauseBtn.textContent = G.paused ? "Weiter" : "Pause";
         pauseBtn.disabled = G.over;
+        syncStrengthControl();
       }
 
       /* ---------- Buttons + Einstellungen ---------- */
-      $("newBtn").addEventListener("click", function () { newGame(); playSound("select"); });
+      $("newBtn").addEventListener("click", function () {
+        if (G.pendingRestart) return;
+        if (!G.sanList.length) {
+          newGame();
+          playSound("select");
+          return;
+        }
+        showRestartConfirm("new");
+        playSound("select");
+      });
       $("undoBtn").addEventListener("click", function () {
         if (!G.history.length || G.pendingRestart) return;
         aiToken++;
@@ -1438,7 +1463,10 @@
         this.setAttribute("aria-pressed", String(soundOn));
         if (soundOn) playSound("select");
       });
-      modeSel.addEventListener("change", onModeOrTimeChange);
+      modeSel.addEventListener("change", function () {
+        syncStrengthControl();
+        onModeOrTimeChange();
+      });
       timeSel.addEventListener("change", onModeOrTimeChange);
       /* Stärke wirkt sofort, ohne Neustart */
       if (document.addEventListener) {
