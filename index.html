@@ -144,6 +144,31 @@
         user-select: none; -webkit-user-select: none;
         touch-action: manipulation;
       }
+      /* Laptop-Höhe: Brett so begrenzen, dass die Knöpfe ohne Scrollen bleiben. */
+      @media (min-width: 961px) {
+        .board,
+        .play .playerbar {
+          width: min(100%, 648px, calc(100vh - 328px));
+          width: min(100%, 648px, calc(100dvh - 328px));
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .play .actions {
+          width: min(100%, 648px, max(480px, calc(100vh - 328px)));
+          width: min(100%, 648px, max(480px, calc(100dvh - 328px)));
+          margin-left: auto;
+          margin-right: auto;
+          flex-wrap: nowrap;
+        }
+        .play .actions button {
+          flex: 1 1 0;
+          min-width: 0;
+          padding-left: 8px;
+          padding-right: 8px;
+          font-size: 0.86rem;
+          white-space: nowrap;
+        }
+      }
       .sq {
         position: relative; border: 0; padding: 0; margin: 0;
         display: flex; align-items: center; justify-content: center;
@@ -330,13 +355,13 @@
       </div>
 
       <div class="layout">
-        <section aria-label="Spielbrett">
+        <section class="play" aria-label="Spielbrett">
           <div class="playerbar" id="barTop"></div>
           <div class="board-wrap">
             <div class="board" id="board" role="grid" aria-label="Schachbrett"></div>
             <div class="board-overlay" id="pauseOverlay" hidden>
               <div class="ov-title">Pause</div>
-              <div class="ov-sub">Die Uhren stehen still. Weiter geht es mit dem Knopf unter dem Brett.</div>
+              <div class="ov-sub">Die Uhren stehen still. Weiter geht es mit „Weiter“ unter dem Brett.</div>
             </div>
             <div class="board-overlay" id="promoOverlay" hidden role="dialog" aria-label="Umwandlung wählen">
               <div class="ov-title">Umwandlung</div>
